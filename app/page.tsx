@@ -184,14 +184,14 @@ uso de algoritmos y regulación tecnológica.
 
   return (
 
-    <main className="flex min-h-screen bg-zinc-950 text-white">
+    <main className="flex min-h-screen bg-gradient-to-br from-[#020617] via-[#0f172a] to-black text-white">
 
       {/* SIDEBAR */}
 
-      <aside className="w-72 bg-zinc-900 border-r border-zinc-800 p-6">
+      <aside className="w-80 bg-white/5 backdrop-blur-xl border-r border-white/10 p-8">
 
-        <h1 className="text-2xl font-bold mb-10">
-          Dashboard IA
+        <h1 className="text-4xl font-black mb-12 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+          AI Dashboard
         </h1>
 
         <nav className="space-y-4">
@@ -211,15 +211,14 @@ uso de algoritmos y regulación tecnológica.
 
               }}
 
-              className={`w-full text-left p-3 rounded-xl transition
+              className={`
+w-full text-left p-5 rounded-2xl transition-all duration-300 font-medium
 
-              ${selectedCase.id === studyCase.id
-
-                  ? "bg-white text-black"
-
-                  : "bg-zinc-800 hover:bg-zinc-700"
-
-                }`}
+${selectedCase.id === studyCase.id
+                  ? "bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-2xl scale-[1.02]"
+                  : "bg-white/5 hover:bg-white/10 border border-white/5"
+                }
+`}
             >
 
               {studyCase.title}
@@ -234,15 +233,18 @@ uso de algoritmos y regulación tecnológica.
 
       {/* CONTENIDO */}
 
-      <section className="flex-1 p-10">
+      <section className="flex-1 p-12 overflow-y-auto">
 
         <div className="mb-8">
 
-          <h2 className="text-4xl font-bold mb-3">
-            Sociedad, Tecnología y Derecho
+          <h2 className="text-6xl font-black mb-4 leading-tight">
+            Academic AI
+            <span className="block bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+              Evaluation Platform
+            </span>
           </h2>
 
-          <p className="text-zinc-400">
+          <p className="text-zinc-400 text-lg">
             Plataforma de evaluación académica con inteligencia artificial.
           </p>
 
@@ -250,15 +252,15 @@ uso de algoritmos y regulación tecnológica.
 
         {/* CARD */}
 
-        <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
+        <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[2rem] p-10 shadow-2xl">
 
-          <h3 className="text-2xl font-semibold mb-6">
+          <h3 className="text-4xl font-bold mb-8">
             {selectedCase.title}
           </h3>
 
           {/* CASO */}
 
-          <div className="space-y-5 text-zinc-300 leading-relaxed max-h-[400px] overflow-y-auto pr-4">
+          <div className="space-y-5 text-zinc-300 leading-loose max-h-[400px] overflow-y-auto pr-4 bg-black/20 border border-white/5 rounded-3xl p-6">
 
             <p className="whitespace-pre-wrap">
               {selectedCase.content}
@@ -285,13 +287,37 @@ uso de algoritmos y regulación tecnológica.
 
               placeholder="Escribe aquí tu análisis..."
 
-              className="w-full h-52 bg-zinc-950 border border-zinc-700 rounded-2xl p-5 outline-none resize-none"
+              className="
+w-full h-60
+bg-black/30
+border border-white/10
+rounded-3xl
+p-6
+outline-none
+resize-none
+backdrop-blur-xl
+focus:border-cyan-400
+transition-all
+text-lg
+"
             />
 
             <button
               onClick={handleEvaluate}
 
-              className="mt-6 bg-white text-black px-6 py-3 rounded-2xl font-semibold hover:opacity-80 transition"
+              className="
+mt-6
+bg-gradient-to-r from-cyan-500 to-blue-600
+px-8
+py-4
+rounded-2xl
+font-bold
+text-lg
+hover:scale-105
+hover:shadow-2xl
+transition-all
+duration-300
+"
             >
 
               Enviar resolución
@@ -312,13 +338,13 @@ uso de algoritmos y regulación tecnológica.
 
             {evaluation && (
 
-              <div className="mt-10 bg-zinc-950 border border-zinc-800 rounded-2xl p-6">
+              <div className="mt-10 bg-black/30 border border-white/10 rounded-[2rem] p-8 backdrop-blur-xl">
 
                 <h3 className="text-2xl font-bold mb-6">
                   Resultado IA
                 </h3>
 
-                <p className="mb-6 text-lg">
+                <p className="mb-8 text-3xl font-bold text-cyan-400">
 
                   <strong>Nota:</strong>{" "}
 
