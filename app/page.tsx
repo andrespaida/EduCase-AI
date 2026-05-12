@@ -2,6 +2,18 @@
 
 import { useState } from "react";
 
+import { motion } from "framer-motion";
+
+import {
+  Brain,
+  Shield,
+  Scale,
+  Send,
+  Sparkles,
+  AlertTriangle,
+  CheckCircle2,
+} from "lucide-react";
+
 export default function Home() {
 
   // =========================
@@ -184,14 +196,36 @@ uso de algoritmos y regulación tecnológica.
 
   return (
 
-    <main className="flex min-h-screen bg-gradient-to-br from-[#020617] via-[#0f172a] to-black text-white">
+    <main className="relative flex min-h-screen overflow-hidden bg-gradient-to-br from-[#020617] via-[#0f172a] to-black text-white">
+      {/* BACKGROUND LIGHTS */}
+
+      <div className="absolute top-[-200px] left-[-200px] w-[500px] h-[500px] bg-cyan-500/20 rounded-full blur-[150px]" />
+
+      <div className="absolute bottom-[-200px] right-[-200px] w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[150px]" />
+
+      <div className="absolute top-[40%] left-[40%] w-[300px] h-[300px] bg-violet-500/10 rounded-full blur-[120px]" />
 
       {/* SIDEBAR */}
 
-      <aside className="w-80 bg-white/5 backdrop-blur-xl border-r border-white/10 p-8">
+      <motion.aside
 
-        <h1 className="text-4xl font-black mb-12 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-          AI Dashboard
+        initial={{ x: -80, opacity: 0 }}
+
+        animate={{ x: 0, opacity: 1 }}
+
+        transition={{ duration: 0.6 }}
+
+        className="w-80 bg-white/5 backdrop-blur-xl border-r border-white/10 p-8 z-10"
+      >
+
+        <h1 className="flex items-center gap-3 text-4xl font-black mb-12">
+
+          <Brain className="text-cyan-400" size={40} />
+
+          <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            AI Dashboard
+          </span>
+
         </h1>
 
         <nav className="space-y-4">
@@ -229,20 +263,40 @@ ${selectedCase.id === studyCase.id
 
         </nav>
 
-      </aside>
+      </motion.aside>
 
       {/* CONTENIDO */}
 
-      <section className="flex-1 p-12 overflow-y-auto">
+      <motion.section
+
+        initial={{ opacity: 0, y: 30 }}
+
+        animate={{ opacity: 1, y: 0 }}
+
+        transition={{ duration: 0.7 }}
+
+        className="flex-1 p-12 overflow-y-auto z-10"
+      >
 
         <div className="mb-8">
 
-          <h2 className="text-6xl font-black mb-4 leading-tight">
-            Academic AI
-            <span className="block bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-              Evaluation Platform
-            </span>
-          </h2>
+          <div className="flex items-center gap-5 mb-6">
+
+            <div className="p-4 rounded-3xl bg-cyan-500/10 border border-cyan-400/20">
+              <Sparkles className="text-cyan-400" size={40} />
+            </div>
+
+            <h2 className="text-6xl font-black leading-tight">
+
+              Academic AI
+
+              <span className="block bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                Evaluation Platform
+              </span>
+
+            </h2>
+
+          </div>
 
           <p className="text-zinc-400 text-lg">
             Plataforma de evaluación académica con inteligencia artificial.
@@ -252,7 +306,16 @@ ${selectedCase.id === studyCase.id
 
         {/* CARD */}
 
-        <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[2rem] p-10 shadow-2xl">
+        <motion.div
+
+          initial={{ opacity: 0, scale: 0.95 }}
+
+          animate={{ opacity: 1, scale: 1 }}
+
+          transition={{ duration: 0.5 }}
+
+          className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[2rem] p-10 shadow-2xl"
+        >
 
           <h3 className="text-4xl font-bold mb-8">
             {selectedCase.title}
@@ -320,7 +383,13 @@ duration-300
 "
             >
 
-              Enviar resolución
+              <div className="flex items-center gap-2">
+
+                <Send size={20} />
+
+                Enviar resolución
+
+              </div>
 
             </button>
 
@@ -328,9 +397,19 @@ duration-300
 
             {loading && (
 
-              <p className="mt-4 text-zinc-400">
-                La IA está evaluando...
-              </p>
+              <div className="flex items-center gap-3 mt-6">
+
+                <div className="w-3 h-3 bg-cyan-400 rounded-full animate-bounce"></div>
+
+                <div className="w-3 h-3 bg-cyan-400 rounded-full animate-bounce delay-100"></div>
+
+                <div className="w-3 h-3 bg-cyan-400 rounded-full animate-bounce delay-200"></div>
+
+                <p className="text-zinc-400">
+                  AI is analyzing the response...
+                </p>
+
+              </div>
 
             )}
 
@@ -357,7 +436,16 @@ duration-300
                 <div className="mb-6">
 
                   <h4 className="font-semibold mb-2">
-                    Fortalezas
+                    <div className="flex items-center gap-2">
+
+                      <CheckCircle2
+                        className="text-green-400"
+                        size={20}
+                      />
+
+                      Fortalezas
+
+                    </div>
                   </h4>
 
                   <ul className="list-disc ml-6 space-y-2">
@@ -384,7 +472,16 @@ duration-300
                 <div className="mb-6">
 
                   <h4 className="font-semibold mb-2">
-                    Errores
+                    <div className="flex items-center gap-2">
+
+                      <AlertTriangle
+                        className="text-red-400"
+                        size={20}
+                      />
+
+                      Errores
+
+                    </div>
                   </h4>
 
                   <ul className="list-disc ml-6 space-y-2">
@@ -428,9 +525,9 @@ duration-300
 
           </div>
 
-        </div>
+        </motion.div>
 
-      </section>
+      </motion.section>
 
     </main>
 
